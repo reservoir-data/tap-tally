@@ -19,6 +19,8 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
+    with:
+      pre-commit: true
     secrets:
       test-env: |
         TAP_TALLY_API_KEY=${{ secrets.TAP_TALLY_API_KEY }}
