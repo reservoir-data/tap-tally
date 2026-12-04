@@ -42,6 +42,7 @@ tap-tally = "tap_tally.tap:TapTally.cli"
 
 [dependency-groups]
 dev = [
+  "deptry>=0.25",
   { include-group = "test" },
 ]
 test = [
@@ -73,6 +74,9 @@ ignore = [
 ]
 future-annotations = true
 
+[tool.deptry.per_rule_ignores]
+DEP002 = [ "s3fs" ]  # imported at runtime by fsspec
+
 [tool.pyproject-fmt]
 table_format = "long"
 
@@ -103,9 +107,14 @@ requires = [
   "tox-uv>=1.35",
 ]
 env_list = [
+  "dependencies",
   "test",
   "typing",
 ]
+[tool.tox.env.dependencies]
+description = "check for unused, missing and transitive dependencies"
+dependency_groups = [ "dev" ]
+commands = [ [ "deptry", "src" ] ]
 [tool.tox.env.test]
 description = "run tests on Python {py_dot_ver}"
 base_python_file = [ ".python-version" ]
