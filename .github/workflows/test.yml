@@ -21,12 +21,6 @@ jobs:
       pull-requests: read
     with:
       lint-args: -e typing
-      runtime-paths: |
-        tap_tally/**
-        tests/**
-        pyproject.toml
-        uv.lock
-        .github/workflows/**
     secrets:
       test-env: |
         TAP_TALLY_API_KEY=${{ secrets.TAP_TALLY_API_KEY }}
